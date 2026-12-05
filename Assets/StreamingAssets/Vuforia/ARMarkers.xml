@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QCARConfig>
+  <Tracking>
+    <ImageTarget name="knightimg" size="1.000000 0.541875" />
+    <ImageTarget name="slimeimg" size="1.000000 0.582622" />
+    <ImageTarget name="utfpr" size="1.000000 1.000000" />
+    <ImageTarget name="2pilareverso" size="1.000000 0.540000" />
+    <ImageTarget name="2pila" size="1.000000 0.532000" />
+  </Tracking>
+</QCARConfig>

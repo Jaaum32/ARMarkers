@@ -1,0 +1,29 @@
+# Normaliza finais de linha de arquivos de texto
+* text=auto
+
+# Arquivos YAML do Unity: sempre LF
+*.unity      text eol=lf
+*.prefab     text eol=lf
+*.mat        text eol=lf
+*.asset      text eol=lf
+*.meta       text eol=lf
+*.controller text eol=lf
+*.anim       text eol=lf
+*.cs         text diff=csharp
+
+# Binários
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.tga  binary
+*.psd  binary
+*.fbx  binary
+*.obj  binary
+*.wav  binary
+*.mp3  binary
+*.ogg  binary
+*.ttf  binary
+*.otf  binary
+*.tgz  binary
+*.dat  binary
+*.pdf  binary

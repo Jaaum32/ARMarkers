@@ -1,0 +1,60 @@
+# ---------------------------------------------------------------
+# Unity — pastas geradas automaticamente (recriadas ao abrir o projeto)
+# ---------------------------------------------------------------
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Builds e APKs
+/[Bb]uild/
+/[Bb]uilds/
+*.apk
+*.aab
+*.unitypackage
+
+# Arquivos de IDE (o Unity recria .sln/.csproj sozinho)
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Arquivos gerados em runtime / crash
+sysinfo.txt
+crashlytics-build.properties
+/[Aa]ssets/Plugins/Editor/JetBrains*
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------
+# Específico deste projeto
+# ---------------------------------------------------------------
+# Cache local do Vuforia
+/QCAR/
+
+# SDK do Vuforia Engine (122 MB, licença proíbe redistribuir) — baixe em developer.vuforia.com
+/Packages/com.ptc.vuforia.engine-*.tgz
+
+# Pacotes da Unity Asset Store (licença da loja não permite redistribuir) — veja o README
+/Assets/Joystick Pack/
+/Assets/Joystick Pack.meta
+/Assets/cha_data/
+/Assets/cha_data.meta
