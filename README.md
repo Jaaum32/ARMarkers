@@ -2,6 +2,8 @@
 
 Mini-jogo Android de **realidade aumentada com marcadores**: ao apontar a câmera para dois marcadores impressos, um **cavaleiro** e um **slime** aparecem sobre eles. Você controla o cavaleiro com um joystick virtual e ataca o slime com a espada até derrotá-lo.
 
+Os modelos 3D dos personagens **não vêm no repositório**: você pode usar o boneco que quiser para o herói e para o inimigo. O passo 4 de [Replicando o ambiente](#replicando-o-ambiente) mostra como montar cada um.
+
 Projeto acadêmico desenvolvido na **UTFPR** (2025) com **Unity 6** e **Vuforia Engine**.
 
 | Marcador do cavaleiro | Marcador do slime |
@@ -27,8 +29,8 @@ Projeto acadêmico desenvolvido na **UTFPR** (2025) com **Unity 6** e **Vuforia 
 
 **Rastreamento (Vuforia)**
 - A cena usa uma **ARCamera** do Vuforia e dois **Image Targets** da base de dados local `ARMarkers`:
-  - **KnightTarget** → marcador `knightimg` → cavaleiro (`Cha_Knight`)
-  - **SlimeTarget** → marcador `slimeimg` → slime (`Cha_Slime`)
+  - **KnightTarget** → marcador `knightimg` → personagem do jogador (no original, um cavaleiro)
+  - **SlimeTarget** → marcador `slimeimg` → inimigo (no original, um slime)
 - A base de dados (`Assets/StreamingAssets/Vuforia/ARMarkers.dat/.xml`) roda **offline** no aparelho e também contém os alvos `utfpr`, `2pila` e `2pilareverso`, que não são usados na cena.
 
 **Gameplay**
@@ -50,11 +52,11 @@ Projeto acadêmico desenvolvido na **UTFPR** (2025) com **Unity 6** e **Vuforia 
 | Universal Render Pipeline (URP) | 17.0.4 |
 | Vuforia Engine | **11.3.4** (pacote local, *não versionado*, veja abaixo) |
 | Joystick Pack | Unity Asset Store, gratuito (*não versionado*) |
-| Modelos Knight/Slime (`cha_data`) | Unity Asset Store, gratuito (*não versionado*) |
+| Modelos dos personagens | Livre: qualquer modelo 3D com animações (*não versionado*) |
 
 As versões dos pacotes da Unity estão travadas em [`Packages/manifest.json`](Packages/manifest.json) e [`Packages/packages-lock.json`](Packages/packages-lock.json).
 
-> **Por que algumas dependências não estão no repositório?** O SDK do Vuforia tem 122 MB (acima do limite do GitHub) e a licença dele não permite redistribuição. Os pacotes da Asset Store também não podem ser redistribuídos em repositório público. Os passos abaixo mostram como obter cada um, todos gratuitos.
+> **Por que algumas dependências não estão no repositório?** O SDK do Vuforia tem 122 MB (acima do limite do GitHub) e a licença dele não permite redistribuição. O Joystick Pack, da Asset Store, também não pode ser redistribuído em repositório público. Os modelos dos personagens ficam por sua conta. Os passos abaixo mostram como obter e configurar cada item, e todos são gratuitos.
 
 ### Configurações de Player (Android)
 
@@ -78,7 +80,8 @@ As versões dos pacotes da Unity estão travadas em [`Packages/manifest.json`](P
   - ✅ OpenJDK
   - ✅ Android SDK & NDK Tools
 - Conta gratuita no [Vuforia Developer Portal](https://developer.vuforia.com/)
-- Conta Unity (para baixar os pacotes da Asset Store)
+- Conta Unity (para baixar o Joystick Pack na Asset Store)
+- Dois modelos 3D com animações, um para o herói e outro para o inimigo (veja o [passo 4](#4-colocar-seus-personagens))
 - Git
 
 > Se a versão 6000.0.43f1 não aparecer no Hub, instale pelo [arquivo de versões da Unity](https://unity.com/releases/editor/archive).
@@ -100,7 +103,7 @@ git clone https://github.com/Jaaum32/ARMarkers.git
 
 Abra o **Unity Hub** → **Add** → **Add project from disk** → selecione a pasta.
 
-> Na primeira abertura vão aparecer **erros de compilação** (falta `Joystick` e o pacote do Vuforia). Isso é esperado: clique em **Ignore** / entre em **Safe Mode** e siga os passos abaixo.
+> Na primeira abertura vão aparecer **erros de compilação**, porque faltam o `Joystick` e o pacote do Vuforia. Isso é esperado: clique em **Ignore** ou entre em **Safe Mode** e siga os passos abaixo. Os personagens também vão aparecer como **Missing Prefab** na cena, e o passo 4 resolve isso.
 
 ### 2. Instalar o Vuforia Engine 11.3.4
 
@@ -111,18 +114,50 @@ Abra o **Unity Hub** → **Add** → **Add project from disk** → selecione a p
 
 > Alternativa: se você já tiver o arquivo `com.ptc.vuforia.engine-11.3.4.tgz`, basta copiá-lo para a pasta `Packages/`.
 
-### 3. Importar os pacotes da Asset Store
+### 3. Importar o Joystick Pack
 
-Importe os dois pacotes **mantendo os caminhos padrão**. Assim os arquivos ficam com os mesmos GUIDs e a cena reconecta as referências sozinha.
+1. Adicione o [Joystick Pack (Asset Store #107631)](https://assetstore.unity.com/packages/tools/input-management/joystick-pack-107631) à sua conta. Ele é gratuito.
+2. No Unity: **Window → Package Manager → My Assets** → **Joystick Pack** → **Download** → **Import**.
+3. Mantenha o caminho padrão (`Assets/Joystick Pack/`). Assim os arquivos ficam com os mesmos GUIDs e o joystick da interface reconecta sozinho.
 
-| Pacote | Onde obter | Pasta criada |
-|---|---|---|
-| **Joystick Pack** | [Asset Store #107631](https://assetstore.unity.com/packages/tools/input-management/joystick-pack-107631) | `Assets/Joystick Pack/` |
-| **Pacote de personagens Knight & Slime** | Unity Asset Store (gratuito) | `Assets/cha_data/` |
+### 4. Colocar seus personagens
 
-No Unity: **Window → Package Manager → My Assets** → procure o pacote → **Download** → **Import**.
+Use o boneco que quiser: um modelo seu, um da [Asset Store](https://assetstore.unity.com/3d/characters), do [Mixamo](https://www.mixamo.com/) etc. Primeiro apague da hierarquia os dois objetos marcados como **Missing Prefab**, um dentro de **KnightTarget** e outro dentro de **SlimeTarget**.
 
-### 4. Configurar sua chave de licença do Vuforia
+**Preparar o modelo.** Os scripts usam o componente **Animation (Legacy)** e tocam os clipes pelo nome:
+
+| Personagem | Clipes obrigatórios |
+|---|---|
+| Herói | `Wait` (parado), `Walk` (andando), `Attack` (golpe) |
+| Inimigo | `Wait` (parado), `Damage` (tomando dano), `Dead` (morrendo) |
+
+- Na importação do modelo, em **Rig → Animation Type**, escolha **Legacy**.
+- Na aba **Animation**, renomeie os clipes para os nomes da tabela. Deixe `Wait` e `Walk` com **Wrap Mode: Loop**.
+- Os nomes ficam em [`PlayerController.cs`](Assets/Scripts/PlayerController.cs) e [`SlimeController.cs`](Assets/Scripts/SlimeController.cs). Se preferir, troque os nomes no código em vez de renomear os clipes.
+
+**Herói (dentro de `KnightTarget`)**
+1. Arraste o modelo para dentro de **KnightTarget** e ajuste posição e escala para ele ficar em pé sobre o marcador.
+2. Confira se ele tem o componente **Animation** com os três clipes.
+3. Adicione:
+   - **Rigidbody** com **Use Gravity** desmarcado;
+   - **Box Collider** com **Is Trigger** marcado;
+   - **Player Controller**, ligando **Attack Btn** ao botão de ataque do Canvas e **Health Bar** à imagem de vida do herói.
+4. Dentro do osso da mão (ou da arma), crie um objeto vazio chamado `Trigger` com:
+   - **Box Collider** com **Is Trigger** marcado, cobrindo a lâmina;
+   - **Tag `Sword`**, que já existe no projeto.
+5. No botão de ataque, em **On Click ()**, arraste o herói e escolha **PlayerController → Attack()**.
+
+**Inimigo (dentro de `SlimeTarget`)**
+1. Arraste o modelo para dentro de **SlimeTarget** e ajuste posição e escala.
+2. Confira se ele tem o componente **Animation** com os três clipes.
+3. Adicione:
+   - **Rigidbody** com **Use Gravity** desmarcado;
+   - **Box Collider**, sem *trigger*, envolvendo o corpo;
+   - **Slime Controller**, ligando **Health Bar** à imagem de vida do inimigo.
+
+> O dano acontece quando o `Trigger` da arma, com a tag `Sword`, encosta no collider do inimigo. Cada golpe tira 20 dos 100 de vida.
+
+### 5. Configurar sua chave de licença do Vuforia
 
 A chave **não** vem no repositório, porque é pessoal e vinculada à conta.
 
@@ -130,9 +165,9 @@ A chave **não** vem no repositório, porque é pessoal e vinculada à conta.
 2. Copie a chave gerada.
 3. No Unity, selecione `Assets/Resources/VuforiaConfiguration` (ou clique em **Open Vuforia Engine configuration** no objeto **ARCamera**) e cole em **App License Key**.
 
-### 5. Abrir a cena
+### 6. Conferir a cena
 
-Abra **`Assets/Scenes/SampleScene.unity`**. Os objetos **KnightTarget** e **SlimeTarget** devem mostrar as imagens dos marcadores, e o cavaleiro e o slime aparecem sobre eles.
+Abra **`Assets/Scenes/SampleScene.unity`** e salve. Os objetos **KnightTarget** e **SlimeTarget** devem mostrar as imagens dos marcadores, com os seus personagens em cima.
 
 ---
 
@@ -172,8 +207,7 @@ ARMarkers/
 │   │   ├── PlayerController.cs   # Movimento por joystick + ataque
 │   │   └── SlimeController.cs    # Dano, cooldown, barra de vida e morte
 │   ├── StreamingAssets/Vuforia/  # Base de dados de marcadores (ARMarkers.dat/.xml)
-│   ├── Joystick Pack/            # (Asset Store, não versionado)
-│   └── cha_data/                 # (Asset Store, não versionado)
+│   └── Joystick Pack/            # (Asset Store, não versionado)
 ├── Packages/
 │   ├── manifest.json             # Aponta para com.ptc.vuforia.engine-11.3.4.tgz
 │   └── packages-lock.json
@@ -188,10 +222,12 @@ ARMarkers/
 |---|---|
 | `The type or namespace name 'Joystick' could not be found` | Falta importar o **Joystick Pack** (passo 3). |
 | `Cannot find package com.ptc.vuforia.engine` | Falta o `.tgz` do Vuforia em `Packages/` (passo 2). |
-| Cavaleiro/slime aparecem como "Missing Prefab" | O pacote `cha_data` não foi importado ou foi importado em outra pasta. Reimporte com o caminho padrão. |
-| Tela preta / erro de licença ao dar Play | Chave do Vuforia vazia ou inválida (passo 4). |
+| Personagens aparecem como "Missing Prefab" | Esperado: os modelos não vêm no repositório. Apague esses objetos e coloque os seus (passo 4). |
+| `Animação 'Attack' não encontrada` ou personagem parado em T-pose | O modelo não está como **Legacy** ou os clipes não têm os nomes `Wait`/`Walk`/`Attack`/`Damage`/`Dead` (passo 4). |
+| `NullReferenceException` no `PlayerController` ou `SlimeController` | Faltou ligar **Health Bar** ou **Attack Btn** no Inspector, ou falta o componente **Animation**/**Rigidbody**. |
+| Tela preta / erro de licença ao dar Play | Chave do Vuforia vazia ou inválida (passo 5). |
 | O marcador não é reconhecido | Melhore a iluminação, evite reflexo na tela/papel e mostre o marcador inteiro. |
-| O slime não toma dano | O collider da espada precisa ter a tag **`Sword`** e estar marcado como **Is Trigger** no slime. |
+| O inimigo não toma dano | O objeto `Trigger` da arma precisa ter a tag **`Sword`** e **Is Trigger** marcado, e o inimigo precisa ter **Box Collider** e **Rigidbody**. |
 
 ---
 
